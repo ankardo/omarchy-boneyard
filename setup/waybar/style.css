@@ -1,0 +1,105 @@
+@import "../omarchy/current/theme/waybar.css";
+
+* {
+  color: @foreground;
+  background-color: transparent;
+  margin-top: 0px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 0px;
+  min-height: 0px;
+  font-family: "IntoneMono Nerd Font Mono";
+  font-size: 12px;
+}
+
+.modules-left {
+  padding: 0 20px;
+}
+
+.modules-center {
+  padding: 0 20px;
+}
+
+.modules-right {
+  padding: 0 20px;
+}
+
+#custom-omarchy,
+#workspaces {
+  padding: 0 8px;
+  border-radius: 0 15px 0 10px;
+  background: @background;
+  border: solid 1px @border;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 0 1px;
+  min-width: 9px;
+}
+
+#workspaces button.empty {
+  opacity: 0.5;
+}
+
+#tray-expander,
+#custom-spotify,
+#custom-update,
+#custom-weather,
+#custom-temps,
+#custom-update {
+  min-width: 12px;
+  padding: 0px 8px;
+  border-radius: 10px 0px 10px 0px;
+  border: solid 1px @border;
+  background: @background;
+}
+
+#clock {
+  min-width: 12px;
+  padding: 0px 8px;
+  border-radius: 0px 10px 0px 10px;
+  border: solid 1px @border;
+  background: @background;
+}
+
+#custom-rec-indicator,
+#custom-privacy {
+  font-size: 20px;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  padding-right: 6px;
+  padding-left: 6px;
+  border: 1px solid @border;
+  background: @background;
+}
+
+#custom-rec-indicator {
+  border-radius: 0px 0px 0px 10px;
+  border-right: none;
+}
+
+#custom-rec-indicator.active {
+  color: red;
+}
+
+#custom-privacy {
+  border-radius: 0px 10px 0px 0px;
+  border-left: none;
+}
+
+#tray-expander {
+  padding-left: 10px;
+  border-radius: 10px 0 10px 0;
+}
+
+tooltip {
+  padding: 2px;
+  background: @background;
+  border: 1px solid @border;
+}
+
+.hidden {
+  opacity: 0;
+}

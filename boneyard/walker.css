@@ -1,0 +1,80 @@
+@define-color selected-text #ffdead;
+@define-color text #e0e0e0;
+@define-color base #000000;
+@define-color search_bg #16181a;
+@define-color selection_bg #111111;
+@define-color border #2e251e;
+@define-color foreground #e0e0e0;
+@define-color background #16181a;
+
+* {
+  all: unset;
+  font-family: monospace;
+  font-size: 18px;
+  color: @text;
+}
+
+.box-wrapper {
+  background: @base;
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid @border;
+}
+
+.search-container {
+  background: @search_bg;
+  padding: 10px;
+  border: 1px solid @border;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.input {
+  color: @selected-text;
+}
+
+.input placeholder {
+  opacity: 0.3;
+}
+
+.input:focus,
+.input:active {
+  box-shadow: none;
+  outline: none;
+}
+
+.item-box {
+  padding-left: 14px;
+}
+
+.item-text-box {
+  all: unset;
+  padding: 14px 0;
+}
+
+.item-image {
+  margin-right: 14px;
+  -gtk-icon-transform: scale(0.9);
+}
+
+.normal-icons {
+  -gtk-icon-size: 16px;
+}
+
+.large-icons {
+  -gtk-icon-size: 32px;
+}
+
+child:selected .item-box {
+  background: @selection_bg;
+  border: none;
+  border-radius: 12px;
+}
+
+child:selected .item-box * {
+  color: @selected-text;
+}
+
+scrollbar {
+  opacity: 0;
+}
