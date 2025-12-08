@@ -104,19 +104,6 @@ safe_copy() {
     run chmod +x "$BIN_DEST"/* 2>/dev/null || true
 }
 
-# ----------------------- GLAVA AUTOSTART LINE -----------------------
-GLAVA_ADDED=0
-(( ! NO_INSTALL )) && {
-    run mkdir -p "$(dirname "$AUTOSTART")"
-    [[ -f "$AUTOSTART" ]] || run touch "$AUTOSTART"
-    if ! grep -E 'glava' "$AUTOSTART" >/dev/null; then
-      echo 'exec-once = uwsm-app -- glava' >> "$AUTOSTART"
-      GLAVA_ADDED=1
-    else
-      GLAVA_ADDED=1
-      warn "GLAVA already exists in autostart.conf — not adding"
-    fi
-}
 # ----------------------- APPLY THEME VIA OMARCHY -----------------------
 if (( ! NO_INSTALL )); then
     OMARCHY_BIN="$HOME/.local/share/omarchy/bin"
@@ -167,11 +154,17 @@ if (( ! NO_INSTALL )); then
     run pkill glava || true
     sleep 1
 
-    # Force-run GLAVA if added to autostart
-    (( GLAVA_ADDED )) && {
-       info "Launching GLAVA (forced)"
-       uwsm-app -- glava >/dev/null 2>&1 &
-    }
+    for i in {1..20}; do
+        if hyprctl plugin list | grep -q "hyprwinwrap"; then
+           info "hyprwinwrap loaded"
+            break
+        fi
+        sleep 0.3
+    done
+
+    info "Launching GLAVA (forced)"
+    uwsm-app -- glava >/dev/null 2>&1 &
+
     # Live backgrounds override
     LIVE_BG_DIR="$CONFIG_DIR/omarchy/current/theme/backgrounds/live"
     if [[ -d "$LIVE_BG_DIR" ]] && [[ -n "$(ls -A "$LIVE_BG_DIR" 2>/dev/null)" ]]; then
